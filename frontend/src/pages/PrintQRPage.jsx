@@ -20,14 +20,25 @@ import { QRCodeCanvas } from 'qrcode.react';
 import QRCode from 'qrcode';
 import * as XLSX from 'xlsx';
 import JSZip from 'jszip';
+import { useSearchParams } from 'react-router-dom';
 import AdminLayout from '../components/AdminLayout';
 import { getBaseUrl } from '../utils/api';
+import fallbackPersonnel from '../data/fallbackPersonnel.json';
 
 const PrintQRPage = () => {
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialTab = searchParams.get('tab') === 'guru' ? 'guru' : 'siswa';
+  const initialQuery = searchParams.get('q') || '';
+
   const [dataList, setDataList] = useState([]);
+  const [counts, setCounts] = useState({
+    siswa: fallbackPersonnel.students.length,
+    guru: fallbackPersonnel.teachers.length
+  });
+  const [usingFallback, setUsingFallback] = useState(false);
   const [isLoading, setIsLoading] = useState(true);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [category, setCategory] = useState('siswa'); // siswa, guru
+  const [searchQuery, setSearchQuery] = useState(initialQuery);
+  const [category, setCategory] = useState(initialTab); // siswa, guru
   const [selectedClass, setSelectedClass] = useState('Semua Kelas');
   const [selectedIds, setSelectedIds] = useState([]);
   const [isDropdownOpen, setIsDropdownOpen] = useState(false);
@@ -51,15 +62,44 @@ const PrintQRPage = () => {
     try {
       setIsLoading(true);
       const baseUrl = getBaseUrl();
-      const endpoint = category === 'siswa' ? '/api/dashboard/students' : '/api/dashboard/teachers';
-      const res = await fetch(`${baseUrl}${endpoint}`);
-      const data = await res.json();
-      setDataList(Array.isArray(data) ? data : []);
+      const [studentsRes, teachersRes] = await Promise.allSettled([
+        fetch(`${baseUrl}/api/dashboard/students`, { signal: AbortSignal.timeout(4000) }),
+        fetch(`${baseUrl}/api/dashboard/teachers`, { signal: AbortSignal.timeout(4000) })
+      ]);
+
+      let studentsData = fallbackPersonnel.students;
+      let teachersData = fallbackPersonnel.teachers;
+      let fallbackUsed = false;
+
+      if (studentsRes.status === 'fulfilled' && studentsRes.value.ok) {
+        const parsed = await studentsRes.value.json();
+        if (Array.isArray(parsed)) studentsData = parsed;
+      } else {
+        fallbackUsed = true;
+      }
+
+      if (teachersRes.status === 'fulfilled' && teachersRes.value.ok) {
+        const parsed = await teachersRes.value.json();
+        if (Array.isArray(parsed)) teachersData = parsed;
+      } else {
+        fallbackUsed = true;
+      }
+
+      setCounts({ siswa: studentsData.length, guru: teachersData.length });
+      setUsingFallback(fallbackUsed);
+      setDataList(category === 'siswa' ? studentsData : teachersData);
       setSelectedIds([]);
       setSelectedClass('Semua Kelas');
     } catch (err) {
-      console.error("Gagal fetch data", err);
-      setDataList([]);
+      console.warn("Gagal fetch data barcode, menggunakan data lokal:", err);
+      setCounts({
+        siswa: fallbackPersonnel.students.length,
+        guru: fallbackPersonnel.teachers.length
+      });
+      setUsingFallback(true);
+      setDataList(category === 'siswa' ? fallbackPersonnel.students : fallbackPersonnel.teachers);
+      setSelectedIds([]);
+      setSelectedClass('Semua Kelas');
     } finally {
       setIsLoading(false);
     }
@@ -68,6 +108,12 @@ const PrintQRPage = () => {
   useEffect(() => {
     loadData();
   }, [loadData]);
+
+  const handleCategoryChange = (nextCategory) => {
+    setCategory(nextCategory);
+    setSearchQuery('');
+    setSearchParams({ tab: nextCategory });
+  };
 
   // Extract unique classes
   const uniqueClasses = ['Semua Kelas', ...new Set(dataList.map(s => s.class).filter(Boolean))].sort();
@@ -884,28 +930,24 @@ const PrintQRPage = () => {
             {/* Category Switcher */}
             <div className="flex gap-2 p-1.5 bg-[#F4F7FE] rounded-xl w-full sm:w-auto">
               <button 
-                onClick={() => setCategory('siswa')}
+                onClick={() => handleCategoryChange('siswa')}
                 className={`flex-1 sm:flex-initial px-5 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${category === 'siswa' ? 'bg-white text-[#2B3674] shadow-sm' : 'text-gray-400 hover:text-gray-600'}`}
               >
                 <Users className="w-4 h-4" /> 
                 <span>Siswa / Santri</span>
-                {category === 'siswa' && (
-                  <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-blue-100 text-[#1B31BB]">
-                    {dataList.length}
-                  </span>
-                )}
+                <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${category === 'siswa' ? 'bg-blue-100 text-[#1B31BB]' : 'bg-gray-200/70 text-gray-500'}`}>
+                  {counts.siswa}
+                </span>
               </button>
               <button 
-                onClick={() => setCategory('guru')}
+                onClick={() => handleCategoryChange('guru')}
                 className={`flex-1 sm:flex-initial px-5 py-2 rounded-lg text-xs font-bold flex items-center justify-center gap-2 transition-all cursor-pointer ${category === 'guru' ? 'bg-white text-[#2B3674] shadow-sm' : 'text-gray-400 hover:text-gray-600'}`}
               >
                 <Contact className="w-4 h-4" /> 
                 <span>Guru / Staf</span>
-                {category === 'guru' && (
-                  <span className="text-[10px] px-1.5 py-0.5 rounded-full bg-blue-100 text-[#1B31BB]">
-                    {dataList.length}
-                  </span>
-                )}
+                <span className={`text-[10px] px-1.5 py-0.5 rounded-full ${category === 'guru' ? 'bg-blue-100 text-[#1B31BB]' : 'bg-gray-200/70 text-gray-500'}`}>
+                  {counts.guru}
+                </span>
               </button>
             </div>
 
@@ -961,7 +1003,12 @@ const PrintQRPage = () => {
               )}
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="flex items-center gap-2 flex-wrap">
+              {usingFallback && (
+                <span className="px-2.5 py-0.5 bg-amber-50 text-amber-700 border border-amber-200 rounded-full text-[10px] font-bold">
+                  Mode Offline (Data Lokal)
+                </span>
+              )}
               <p className="text-xs font-medium text-gray-500">
                 Terpilih: <span className="font-bold text-[#1B31BB]">{selectedIds.length}</span> dari {filteredData.length} data tampil (Total: {dataList.length})
               </p>

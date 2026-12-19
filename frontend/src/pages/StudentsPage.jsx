@@ -9,12 +9,16 @@ import {
   Trash2,
   Printer,
   Contact,
-  Edit
+  Edit,
+  X
 } from 'lucide-react';
+import { QRCodeCanvas } from 'qrcode.react';
+import QRCode from 'qrcode';
 import * as XLSX from 'xlsx';
 import { useNavigate } from 'react-router-dom';
 import AdminLayout from '../components/AdminLayout';
 import { getBaseUrl } from '../utils/api';
+import fallbackPersonnel from '../data/fallbackPersonnel.json';
 
 const StudentsPage = () => {
   const navigate = useNavigate();
@@ -35,15 +39,30 @@ const StudentsPage = () => {
   // Edit Student State
   const [isEditModalOpen, setIsEditModalOpen] = useState(false);
   const [editStudent, setEditStudent] = useState(null);
+  const [usingFallback, setUsingFallback] = useState(false);
+  const [previewQrStudent, setPreviewQrStudent] = useState(null);
 
   const loadData = useCallback(async () => {
     try {
       const baseUrl = getBaseUrl();
-      const res = await fetch(`${baseUrl}/api/dashboard/students`);
+      const res = await fetch(`${baseUrl}/api/dashboard/students`, {
+        signal: AbortSignal.timeout(4000)
+      });
+      if (!res.ok) throw new Error(`HTTP ${res.status}`);
       const data = await res.json();
-      setStudents(data);
+      if (Array.isArray(data) && data.length > 0) {
+        setStudents(data);
+        setUsingFallback(false);
+      } else if (Array.isArray(data)) {
+        setStudents(data);
+        setUsingFallback(false);
+      } else {
+        throw new Error('Format data tidak valid');
+      }
     } catch (err) {
-      console.error("Gagal fetch data", err);
+      console.warn("Backend tidak terjangkau, menampilkan data siswa lokal:", err);
+      setStudents(fallbackPersonnel.students);
+      setUsingFallback(true);
     } finally {
       setIsLoading(false);
     }
@@ -53,10 +72,30 @@ const StudentsPage = () => {
     loadData();
   }, [loadData]);
 
+  const handleDownloadStudentQr = async (student) => {
+    try {
+      const code = student.qr_code || student.nisn || String(student.id);
+      const dataUrl = await QRCode.toDataURL(String(code), {
+        width: 400,
+        margin: 2,
+        errorCorrectionLevel: 'H'
+      });
+      const a = document.createElement('a');
+      a.href = dataUrl;
+      a.download = `QR_Siswa_${student.class}_${student.nisn}_${(student.name || 'Siswa').replace(/[^a-zA-Z0-9]/g, '_')}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    } catch (err) {
+      console.error("Gagal download QR siswa:", err);
+      alert("Gagal mengunduh QR Code siswa.");
+    }
+  };
+
   const filteredStudents = students.filter(s => 
-    s.name.toLowerCase().includes(searchQuery.toLowerCase()) || 
-    s.nisn.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    s.class.toLowerCase().includes(searchQuery.toLowerCase())
+    (s.name || '').toLowerCase().includes(searchQuery.toLowerCase()) || 
+    (s.nisn || '').toLowerCase().includes(searchQuery.toLowerCase()) ||
+    (s.class || '').toLowerCase().includes(searchQuery.toLowerCase())
   );
 
   const handleAddStudent = async (e) => {
@@ -243,7 +282,7 @@ const StudentsPage = () => {
           
           <div className="flex items-center gap-3">
             <a 
-              href="/Data_Santri_Import.xlsx" 
+              href={`${import.meta.env.BASE_URL}Data_Santri_Import.xlsx`} 
               download
               className="flex items-center gap-2 bg-white text-gray-600 px-4 py-2.5 rounded-xl text-xs font-bold border border-gray-100 shadow-sm hover:bg-gray-50 transition-all"
             >
@@ -275,9 +314,16 @@ const StudentsPage = () => {
                 onChange={(e) => setSearchQuery(e.target.value)}
               />
             </div>
-            <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">
-              TOTAL: <span className="text-[#2B3674]">{filteredStudents.length} SISWA</span>
-            </p>
+            <div className="flex items-center gap-3">
+              {usingFallback && (
+                <span className="px-2.5 py-1 bg-amber-50 text-amber-700 border border-amber-200 rounded-full text-[10px] font-bold">
+                  Mode Offline (Data Lokal)
+                </span>
+              )}
+              <p className="text-xs font-bold text-gray-400 uppercase tracking-widest">
+                TOTAL: <span className="text-[#2B3674]">{filteredStudents.length} SISWA</span>
+              </p>
+            </div>
           </div>
 
           <div className="overflow-x-auto">
@@ -286,7 +332,7 @@ const StudentsPage = () => {
                 <tr className="text-[10px] text-gray-400 font-bold uppercase tracking-widest border-b border-gray-50">
                   <th className="pb-4 px-2">NAMA / NIS</th>
                   <th className="pb-4 px-2">KELAS</th>
-                  <th className="pb-4 px-2">GENDER</th>
+                  <th className="pb-4 px-2 text-center">BARCODE / QR</th>
                   <th className="pb-4 px-2 text-center">STATUS</th>
                   <th className="pb-4 px-2 text-right">AKSI</th>
                 </tr>
@@ -298,18 +344,35 @@ const StudentsPage = () => {
                   <tr><td colSpan="5" className="py-10 text-center text-gray-300 font-bold uppercase text-xs">Data tidak ditemukan</td></tr>
                 ) : (
                   filteredStudents.map((student) => (
-                    <tr key={student.id} className="group hover:bg-gray-50/50 transition-all">
+                    <tr key={student.id || student.nisn} className="group hover:bg-gray-50/50 transition-all">
                       <td className="py-4 px-2">
                         <div>
                           <p className="text-sm font-bold text-[#2B3674]">{student.name}</p>
-                          <p className="text-[10px] text-gray-400 font-bold">{student.nisn}</p>
+                          <p className="text-[10px] text-gray-400 font-bold font-mono">{student.nisn}</p>
                         </div>
                       </td>
                       <td className="py-4 px-2">
-                        <p className="text-sm font-medium text-gray-600">{student.class}</p>
+                        <span className="px-2.5 py-1 bg-blue-50 text-[#1B31BB] text-xs font-bold rounded-lg">
+                          {student.class}
+                        </span>
                       </td>
-                      <td className="py-4 px-2">
-                        <p className="text-sm font-medium text-gray-600">Laki-laki</p>
+                      <td className="py-3 px-2 text-center">
+                        <button
+                          type="button"
+                          onClick={() => setPreviewQrStudent(student)}
+                          className="inline-flex flex-col items-center p-1.5 bg-white border border-gray-200 rounded-xl hover:border-blue-400 hover:shadow-sm transition-all cursor-pointer"
+                          title="Klik untuk perbesar / unduh QR Code"
+                        >
+                          <QRCodeCanvas
+                            value={student.qr_code || student.nisn || String(student.id)}
+                            size={44}
+                            level="M"
+                            marginSize={1}
+                          />
+                          <span className="text-[9px] font-mono font-bold text-gray-400 mt-1">
+                            {student.qr_code || student.nisn}
+                          </span>
+                        </button>
                       </td>
                       <td className="py-4 px-2 text-center">
                         <span className="px-3 py-1 bg-emerald-50 text-[10px] font-bold text-emerald-500 rounded-full uppercase">
@@ -318,7 +381,7 @@ const StudentsPage = () => {
                       </td>
                       <td className="py-4 px-2 text-right">
                         <div className="flex justify-end items-center gap-2">
-                          <button onClick={() => navigate('/admin/print-qr')} className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all" title="Cetak / Unduh Barcode">
+                          <button onClick={() => navigate(`/admin/print-qr?tab=siswa&q=${encodeURIComponent(student.nisn || '')}`)} className="p-2 text-gray-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all cursor-pointer" title="Cetak / Unduh Barcode">
                             <Printer className="w-4 h-4" />
                           </button>
                           <button onClick={() => openEditModal(student)} className="p-2 text-gray-400 hover:text-emerald-600 hover:bg-emerald-50 rounded-lg transition-all" title="Edit Data">
@@ -444,6 +507,70 @@ const StudentsPage = () => {
                 <button type="submit" className="flex-1 px-4 py-3 bg-emerald-500 text-white rounded-xl text-sm font-bold hover:bg-emerald-600 shadow-lg shadow-emerald-500/20 transition-all">Simpan Perubahan</button>
               </div>
             </form>
+          </div>
+        </div>
+      )}
+      {/* Modal Preview QR Code Siswa */}
+      {previewQrStudent && (
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm"
+          onClick={() => setPreviewQrStudent(null)}
+        >
+          <div
+            className="bg-white rounded-3xl w-full max-w-xs shadow-2xl overflow-hidden p-6 text-center space-y-4 border border-gray-100"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-black text-[#1B31BB] bg-blue-50 px-2.5 py-1 rounded-full uppercase tracking-wider">
+                Kelas {previewQrStudent.class}
+              </span>
+              <button
+                type="button"
+                onClick={() => setPreviewQrStudent(null)}
+                className="p-1 text-gray-400 hover:text-gray-700 rounded-full hover:bg-gray-100 cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+            <div>
+              <h3 className="text-base font-extrabold text-[#2B3674] leading-tight">
+                {previewQrStudent.name}
+              </h3>
+              <p className="text-xs font-mono font-bold text-gray-400 mt-1">
+                NISN: {previewQrStudent.nisn}
+              </p>
+            </div>
+            <div className="bg-[#F8FAFC] p-5 rounded-2xl border border-gray-100 inline-flex flex-col items-center">
+              <QRCodeCanvas
+                value={previewQrStudent.qr_code || previewQrStudent.nisn || String(previewQrStudent.id)}
+                size={190}
+                level="H"
+                marginSize={2}
+              />
+              <span className="text-xs font-mono font-bold text-gray-600 mt-2 tracking-widest">
+                {previewQrStudent.qr_code || previewQrStudent.nisn}
+              </span>
+            </div>
+            <div className="flex gap-2">
+              <button
+                type="button"
+                onClick={() => handleDownloadStudentQr(previewQrStudent)}
+                className="flex-1 py-2.5 px-3 bg-[#1B31BB] hover:bg-blue-800 text-white rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Download className="w-3.5 h-3.5" /> Unduh PNG
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  const nisn = previewQrStudent.nisn || '';
+                  setPreviewQrStudent(null);
+                  navigate(`/admin/print-qr?tab=siswa&q=${encodeURIComponent(nisn)}`);
+                }}
+                className="flex-1 py-2.5 px-3 bg-emerald-50 hover:bg-emerald-100 text-emerald-700 rounded-xl text-xs font-bold flex items-center justify-center gap-1.5 cursor-pointer"
+              >
+                <Printer className="w-3.5 h-3.5" /> Cetak Kartu
+              </button>
+            </div>
           </div>
         </div>
       )}

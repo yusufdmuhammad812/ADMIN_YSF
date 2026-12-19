@@ -1,288 +1,370 @@
 {
   "students": [
     {
-      "name": "ROSITA",
-      "nisn": "3115633122",
-      "class": "7A",
-      "qr_code": "3115633122"
-    },
-    {
-      "name": "KELVIN ALVINO",
-      "nisn": "00943523",
-      "class": "8A",
-      "qr_code": "00943523"
-    },
-    {
-      "name": "ARILIN AFRILIANI",
-      "nisn": "0122961005",
-      "class": "8A",
-      "qr_code": "0122961005"
-    },
-    {
-      "name": "DEO MALO",
-      "nisn": "0116618791",
-      "class": "9A",
-      "qr_code": "0116618791"
-    },
-    {
-      "name": "IKHSANNUDIN",
-      "nisn": "0113676385",
-      "class": "8A",
-      "qr_code": "0113676385"
-    },
-    {
-      "name": "INDI ROHENI",
-      "nisn": "0124143291",
-      "class": "8A",
-      "qr_code": "0124143291"
-    },
-    {
-      "name": "KADMINAH",
-      "nisn": "3116143874",
-      "class": "8A",
-      "qr_code": "3116143874"
-    },
-    {
-      "name": "MUHAMMAD KHAIDAR AL'AZIZ",
-      "nisn": "3136450044",
-      "class": "7A",
-      "qr_code": "3136450044"
-    },
-    {
-      "name": "MUHAMMAD NGUBAIDURROKHMAN",
-      "nisn": "0158365299",
-      "class": "7A",
-      "qr_code": "0158365299"
-    },
-    {
-      "name": "NADIF ASSATIBI",
-      "nisn": "0144594142",
-      "class": "7A",
-      "qr_code": "0144594142"
-    },
-    {
-      "name": "NAZLAH SIBRIYAH",
-      "nisn": "0106717224",
-      "class": "9A",
-      "qr_code": "0106717224"
-    },
-    {
-      "name": "NURLAELA",
-      "nisn": "3125061971",
-      "class": "7A",
-      "qr_code": "3125061971"
-    },
-    {
-      "name": "NURLAELI",
-      "nisn": "3131753491",
-      "class": "7A",
-      "qr_code": "3131753491"
-    },
-    {
-      "name": "NURSUCI",
-      "nisn": "0125307770",
-      "class": "7A",
-      "qr_code": "0125307770"
-    },
-    {
-      "name": "PUPUT MELATI",
-      "nisn": "0122918934",
-      "class": "9A",
-      "qr_code": "0122918934"
-    },
-    {
-      "name": "SAFIRA KIREINA NAWAWI",
-      "nisn": "3147905878",
-      "class": "7A",
-      "qr_code": "3147905878"
-    },
-    {
-      "name": "Satriya Ade Ros Saputra",
-      "nisn": "0104976945",
-      "class": "8A",
-      "qr_code": "0104976945"
-    },
-    {
-      "name": "SELVIA",
-      "nisn": "0088884410",
-      "class": "9A",
-      "qr_code": "0088884410"
-    },
-    {
-      "name": "SINTIYANI",
-      "nisn": "0099313457",
-      "class": "8A",
-      "qr_code": "0099313457"
-    },
-    {
-      "name": "SUBKHI HIDAYAT",
-      "nisn": "3135246176",
-      "class": "7A",
-      "qr_code": "3135246176"
-    },
-    {
-      "name": "YOSIPATUL DWI ARIYANTO",
-      "nisn": "0099777724",
-      "class": "8A",
-      "qr_code": "0099777724"
-    },
-    {
-      "name": "YUDHISTIRA RAMADHAN",
-      "nisn": "0138805947",
-      "class": "7A",
-      "qr_code": "0138805947"
-    },
-    {
-      "name": "YUSUP INDRAWAN",
-      "nisn": "0105019396",
-      "class": "9A",
-      "qr_code": "0105019396"
-    },
-    {
-      "name": "ADIAS FERDIAN NAWAWI",
-      "nisn": "0126450562",
-      "class": "8A",
-      "qr_code": "0126450562"
-    },
-    {
+      "id": "3ae37b0f-09bc-4829-a3f5-c11069d61adc",
       "name": "ADINDA RAHMAWATI",
       "nisn": "0138131948",
       "class": "7A",
       "qr_code": "0138131948"
     },
     {
-      "name": "AGUNG FATHEKHA",
-      "nisn": "0086704048",
-      "class": "9A",
-      "qr_code": "0086704048"
-    },
-    {
+      "id": "57bdb6bb-b123-4359-9e24-1587435baf64",
       "name": "ALDI MULFAIS",
       "nisn": "0121071622",
       "class": "7A",
       "qr_code": "0121071622"
     },
     {
-      "name": "ALIF NAZRIL ILHAM",
-      "nisn": "0119206434",
-      "class": "9A",
-      "qr_code": "0119206434"
-    },
-    {
-      "name": "Aqila Khesia Marella",
-      "nisn": "3120591379",
-      "class": "8A",
-      "qr_code": "3120591379"
-    },
-    {
-      "name": "MAULANA ABU HUDZAIFAH",
-      "nisn": "3126703320",
-      "class": "8A",
-      "qr_code": "3126703320"
-    },
-    {
+      "id": "d4c6f135-8243-4152-833f-04a09b80d325",
       "name": "MAULANA SIDIQ",
       "nisn": "3134583984",
       "class": "7A",
       "qr_code": "3134583984"
     },
     {
+      "id": "7eb34a62-9bfb-4bb0-879e-85479efd9a5e",
       "name": "MOH SYAFIQ ULINUHA",
       "nisn": "3129434529",
       "class": "7A",
       "qr_code": "3129434529"
     },
     {
-      "name": "MUHAMAD ABIL WAFA",
-      "nisn": "0092673953",
-      "class": "8A",
-      "qr_code": "0092673953"
-    },
-    {
+      "id": "4dd28384-f384-4cbf-a5f4-06f2d00d6f46",
       "name": "MUHAMMAD AFRIZAL",
       "nisn": "3134592846",
       "class": "7A",
       "qr_code": "3134592846"
     },
     {
-      "name": "Muhammad Fardana",
-      "nisn": "0097520114",
-      "class": "9A",
-      "qr_code": "0097520114"
+      "id": "c66d2e9b-0b6f-4f51-81ff-faf982533f88",
+      "name": "MUHAMMAD KHAIDAR AL'AZIZ",
+      "nisn": "3136450044",
+      "class": "7A",
+      "qr_code": "3136450044"
     },
     {
+      "id": "fe3b55a9-a829-4a65-bf8c-122f78d2a713",
+      "name": "MUHAMMAD NGUBAIDURROKHMAN",
+      "nisn": "0158365299",
+      "class": "7A",
+      "qr_code": "0158365299"
+    },
+    {
+      "id": "e72e2a63-7752-4678-ae89-b1f348c8080d",
+      "name": "NADIF ASSATIBI",
+      "nisn": "0144594142",
+      "class": "7A",
+      "qr_code": "0144594142"
+    },
+    {
+      "id": "2d3f27f3-ea56-43a4-b055-064b76d065c4",
+      "name": "NURLAELA",
+      "nisn": "3125061971",
+      "class": "7A",
+      "qr_code": "3125061971"
+    },
+    {
+      "id": "48c7be06-a7f7-4fb7-81ce-b86e11e41082",
+      "name": "NURLAELI",
+      "nisn": "3131753491",
+      "class": "7A",
+      "qr_code": "3131753491"
+    },
+    {
+      "id": "ed96eba9-8f16-4956-9be5-a3f28d33c11d",
+      "name": "NURSUCI",
+      "nisn": "0125307770",
+      "class": "7A",
+      "qr_code": "0125307770"
+    },
+    {
+      "id": "ef64b156-cecc-4101-b151-3bb699dfebda",
+      "name": "RODHOTUL JANNAH",
+      "nisn": "3128755216",
+      "class": "7A",
+      "qr_code": "3128755216"
+    },
+    {
+      "id": "3f625afe-b9f1-4347-a095-a6034136d565",
+      "name": "ROSITA",
+      "nisn": "3115633122",
+      "class": "7A",
+      "qr_code": "3115633122"
+    },
+    {
+      "id": "ed3d2c20-4844-414c-af80-00373db51214",
+      "name": "SAFIRA KIREINA NAWAWI",
+      "nisn": "3147905878",
+      "class": "7A",
+      "qr_code": "3147905878"
+    },
+    {
+      "id": "6aa0ed70-03c6-4444-9280-4c2bc0470752",
+      "name": "SUBKHI HIDAYAT",
+      "nisn": "3135246176",
+      "class": "7A",
+      "qr_code": "3135246176"
+    },
+    {
+      "id": "293682f5-cce8-4b06-97a6-21b6323ffdd2",
+      "name": "YUDHISTIRA RAMADHAN",
+      "nisn": "0138805947",
+      "class": "7A",
+      "qr_code": "0138805947"
+    },
+    {
+      "id": "47e01be2-f461-4d1a-a13f-d59ec4d635dc",
+      "name": "ADIAS FERDIAN NAWAWI",
+      "nisn": "0126450562",
+      "class": "8A",
+      "qr_code": "0126450562"
+    },
+    {
+      "id": "91112166-181e-42d5-b2e4-e2f12aeb06a5",
+      "name": "Aqila Khesia Marella",
+      "nisn": "3120591379",
+      "class": "8A",
+      "qr_code": "3120591379"
+    },
+    {
+      "id": "4b059f1c-cbe7-4b6c-bab7-64f2c9f60de0",
+      "name": "ARILIN AFRILIANI",
+      "nisn": "0122961005",
+      "class": "8A",
+      "qr_code": "0122961005"
+    },
+    {
+      "id": "ed14db21-aafd-4df5-a530-c1cb4e0b820d",
+      "name": "IKHSANNUDIN",
+      "nisn": "0113676385",
+      "class": "8A",
+      "qr_code": "0113676385"
+    },
+    {
+      "id": "742d0916-da1d-49e9-80ab-cb8c96b85149",
+      "name": "INDI ROHENI",
+      "nisn": "0124143291",
+      "class": "8A",
+      "qr_code": "0124143291"
+    },
+    {
+      "id": "71aa58be-bfb1-45ec-a542-62f0d4a5889e",
+      "name": "KADMINAH",
+      "nisn": "3116143874",
+      "class": "8A",
+      "qr_code": "3116143874"
+    },
+    {
+      "id": "14a367d7-e430-41eb-ac87-aee910066b5c",
+      "name": "KELVIN ALVINO",
+      "nisn": "00943523",
+      "class": "8A",
+      "qr_code": "00943523"
+    },
+    {
+      "id": "6354f6df-c116-4a55-be4d-f1e5097a9f54",
+      "name": "MAULANA ABU HUDZAIFAH",
+      "nisn": "3126703320",
+      "class": "8A",
+      "qr_code": "3126703320"
+    },
+    {
+      "id": "fbee1dd9-94ba-4498-9f94-a44863b7b659",
+      "name": "MUHAMAD ABIL WAFA",
+      "nisn": "0092673953",
+      "class": "8A",
+      "qr_code": "0092673953"
+    },
+    {
+      "id": "946124c9-9bff-4cf3-a60f-2b117f29aef3",
       "name": "RAFAEL",
       "nisn": "0112214220",
       "class": "8A",
       "qr_code": "0112214220"
     },
     {
+      "id": "3bbbacca-306c-4ce5-8b56-ed7342b5c99e",
+      "name": "Satriya Ade Ros Saputra",
+      "nisn": "0104976945",
+      "class": "8A",
+      "qr_code": "0104976945"
+    },
+    {
+      "id": "5ae37081-3292-4e49-a71e-e9767d83579b",
+      "name": "SINTIYANI",
+      "nisn": "0099313457",
+      "class": "8A",
+      "qr_code": "0099313457"
+    },
+    {
+      "id": "69f7cbc7-fc4f-477e-b787-26c476747ffe",
+      "name": "YOSIPATUL DWI ARIYANTO",
+      "nisn": "0099777724",
+      "class": "8A",
+      "qr_code": "0099777724"
+    },
+    {
+      "id": "e7133aac-10da-4970-8cdb-5c5972b3b6cb",
+      "name": "AGUNG FATHEKHA",
+      "nisn": "0086704048",
+      "class": "9A",
+      "qr_code": "0086704048"
+    },
+    {
+      "id": "b70b124b-4c99-4429-a2b0-769d61f9f2a8",
+      "name": "ALIF NAZRIL ILHAM",
+      "nisn": "0119206434",
+      "class": "9A",
+      "qr_code": "0119206434"
+    },
+    {
+      "id": "804b05bd-f211-41ab-bd1e-07add582600d",
+      "name": "DEO MALO",
+      "nisn": "0116618791",
+      "class": "9A",
+      "qr_code": "0116618791"
+    },
+    {
+      "id": "c34b07ba-cb10-46a8-bfff-f6ee6706229b",
+      "name": "Muhammad Fardana",
+      "nisn": "0097520114",
+      "class": "9A",
+      "qr_code": "0097520114"
+    },
+    {
+      "id": "b19b60f5-f7c5-45c1-9cce-58d13e24036d",
+      "name": "NAZLAH SIBRIYAH",
+      "nisn": "0106717224",
+      "class": "9A",
+      "qr_code": "0106717224"
+    },
+    {
+      "id": "92701f93-5381-4a18-97cd-373b2f9f0975",
+      "name": "PUPUT MELATI",
+      "nisn": "0122918934",
+      "class": "9A",
+      "qr_code": "0122918934"
+    },
+    {
+      "id": "32ae2470-0b46-4b69-bfbc-49ac5e880b29",
       "name": "REVAN",
       "nisn": "0087480354",
       "class": "9A",
       "qr_code": "0087480354"
     },
     {
-      "name": "RODHOTUL JANNAH",
-      "nisn": "3128755216",
-      "class": "7A",
-      "qr_code": "3128755216"
+      "id": "1706df3b-bb37-45b1-b840-6ae8acdfed30",
+      "name": "SELVIA",
+      "nisn": "0088884410",
+      "class": "9A",
+      "qr_code": "0088884410"
+    },
+    {
+      "id": "a704b8ba-a8b5-4b3f-a89b-1a163ea125f3",
+      "name": "YUSUP INDRAWAN",
+      "nisn": "0105019396",
+      "class": "9A",
+      "qr_code": "0105019396"
     }
   ],
   "teachers": [
     {
+      "id": "55cbd306-8b28-4830-9c37-27cc0bb3215a",
       "name": "Aris Hidayat, S. Pd",
-      "role": "Tendik",
       "nip": "T-001",
+      "role": "Tendik",
       "qr_code": "T-001"
     },
     {
+      "id": "d8c93c56-202c-4840-8845-a2d99a1c2898",
+      "name": "FIYAH KAMALIYAH, S. Ag",
+      "nip": "342544366765004",
+      "role": "Guru Mapel",
+      "qr_code": "342544366765004"
+    },
+    {
+      "id": "aac795a9-20b7-439c-9537-e7ea9c0dfbdf",
       "name": "Imayyah, S. Pdi",
-      "role": "Guru",
-      "nip": "G-001",
-      "qr_code": "G-001"
+      "nip": "6172737400237828",
+      "role": "Wali Kelas",
+      "qr_code": "6172737400237828"
     },
     {
-      "name": "Siti Sarah, S. Pd",
-      "role": "Guru",
-      "nip": "G-002",
-      "qr_code": "G-002"
+      "id": "672c5b38-8565-4d6c-a835-7b95479051cc",
+      "name": "M. Muroji Hibrom, S. Pdi",
+      "nip": "S-003",
+      "role": "Staff (Kurikulum)",
+      "qr_code": "S-003"
     },
     {
-      "name": "Siti Hidayatul Ida, S. Ag",
-      "role": "Guru",
-      "nip": "G-003",
-      "qr_code": "G-003"
-    },
-    {
-      "name": "Rismawati, S. Pd",
-      "role": "Guru",
-      "nip": "G-004",
-      "qr_code": "G-004"
-    },
-    {
+      "id": "65f9985c-2d53-4296-b3cd-d3409c1d49ff",
       "name": "Mufatikhah, S. Pd",
-      "role": "Guru",
+      "nip": "678900065453779",
+      "role": "Guru Mapel",
+      "qr_code": "678900065453779"
+    },
+    {
+      "id": "bf22a805-a481-4202-91e0-6ac6fa33eff2",
+      "name": "Mufatikhah, S. Pd",
       "nip": "G-005",
+      "role": "Guru",
       "qr_code": "G-005"
     },
     {
-      "name": "Wahyu Bontot, S. Kom",
-      "role": "Staff (Operator)",
-      "nip": "S-001",
-      "qr_code": "S-001"
-    },
-    {
-      "name": "Muhammad Yusuf, S. Kom",
-      "role": "Staff (Bendahara)",
+      "id": "2b3f024d-8162-4cf7-8359-27ba2e283c5b",
+      "name": "Muhammad Yusuf",
       "nip": "S-002",
+      "role": "Staff",
       "qr_code": "S-002"
     },
     {
-      "name": "M. Muroji Hibrom, S. Pdi",
-      "role": "Staff (Kurikulum)",
-      "nip": "S-003",
-      "qr_code": "S-003"
+      "id": "27b9b6d1-4459-4df0-959f-bd4789cbdf2d",
+      "name": "Rismawati, S. Pd",
+      "nip": "876543200654411",
+      "role": "Guru Mapel",
+      "qr_code": "876543200654411"
+    },
+    {
+      "id": "03c9af59-89bd-4f8e-a578-1bcff50578db",
+      "name": "Rismawati, S. Pd",
+      "nip": "G-004",
+      "role": "Guru",
+      "qr_code": "G-004"
+    },
+    {
+      "id": "6332f2f9-d4e9-4e53-a751-9d4ff0e41f83",
+      "name": "Siti Hidayatul Ida, S. Ag",
+      "nip": "G-003",
+      "role": "Guru",
+      "qr_code": "G-003"
+    },
+    {
+      "id": "1da79d1b-3e5b-4625-a0d3-9d49dbadc065",
+      "name": "Siti Hidayatul Ida, S. Ag",
+      "nip": "923816000837286",
+      "role": "Wali Kelas",
+      "qr_code": "923816000837286"
+    },
+    {
+      "id": "4e392033-5361-4760-ab0b-46963a15d8fe",
+      "name": "Siti Sarah, S. Pd",
+      "nip": "G-002",
+      "role": "Guru",
+      "qr_code": "G-002"
+    },
+    {
+      "id": "b56f0d28-459a-4c70-bd77-99f39149615b",
+      "name": "Siti Sarah, S. Pd",
+      "nip": "009876563720045",
+      "role": "Wali Kelas",
+      "qr_code": "009876563720045"
+    },
+    {
+      "id": "4c98393b-9763-4951-acb0-f54fc4385cd0",
+      "name": "Wahyu, S. Kom",
+      "nip": "S-001",
+      "role": "Staff",
+      "qr_code": "S-001"
     }
   ]
 }
